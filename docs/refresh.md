@@ -2,14 +2,18 @@
 
 Artifact slug: `61a13ab4-a33f-4aa9-96dc-f6dc52cbbfc4`
 
-ข้อมูลมี 4 เอกสารในคอลเลกชัน `office` (อ่านด้วย `db_get` เขียนด้วย `db_write` แบบ `set` พร้อม `ifVersion`)
+ข้อมูลที่ต้องอัปเดตมี 4 เอกสารในคอลเลกชัน `office` (อ่านด้วย `db_get` เขียนด้วย `db_write` แบบ `set` พร้อม `ifVersion`)
 
 | เอกสาร | เนื้อหา |
 |---|---|
-| `office/now` | `updatedAt` และ `workers[]`: `id, title, room, status, updated, note, url` งานตามเวลาใช้ `next` แทน `url` |
-| `office/rooms` | `list[]`: `id, name, color, prop` (`prop`: camera, boxes, bed, board, wheels, film, speaker, clock) |
+| `office/now` | `updatedAt` และ `workers[]`: `id, title, room, status, act, updated, note, url` งานตามเวลาใช้ `next` แทน `url` |
+| `office/rooms` | `list[]`: `id, name, color, prop, sites` (`prop`: camera, boxes, bed, board, wheels, film, speaker, clock) `sites[]` คือ `name, url` ของเว็บจริง ใส่เฉพาะลิงก์ที่มีหลักฐาน |
 | `office/archive` | `list[]`: `id, title, room, updated, url` ของเซสชันที่เก็บแล้ว |
 | `office/works` | `list[]`: `title, room, type, updated, url` และ `public` ถ้าเปิดสาธารณะ |
+
+เอกสารที่ขึ้นต้นด้วย `link-` (ลิงก์เว็บ) และ `ai-` (AI ตัวอื่น) เจ้าของเพิ่มเองจากหน้าเว็บ ห้ามแก้หรือลบ
+
+`act` คือท่าที่หุ่นทำ เลือกจากสรุปงานล่าสุดของเซสชัน: `code` เขียนโค้ด, `test` ทดสอบ, `design` ออกแบบภาพ, `d3` งาน 3 มิติ, `video` วิดีโอ, `music` เสียงและเพลง, `write` เอกสาร, `research` ค้นข้อมูล, `data` วิเคราะห์ข้อมูล
 
 ## ขั้นตอน
 
